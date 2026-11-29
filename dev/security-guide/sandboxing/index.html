@@ -506,6 +506,7 @@ The CONSTRAINED policy:</p>
   <li>Disallows <a href="https://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/io/IOAccess.Builder.html#allowHostFileAccess-boolean-">host file</a> or <a href="https://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/io/IOAccess.Builder.html#allowHostSocketAccess-boolean-">socket</a> access. Only custom <a href="https://www.graalvm.org/sdk/javadoc/index.html?org/graalvm/polyglot/io/FileSystem.html">polyglot file system</a> implementations are allowed.
 GraalVM trusts custom file systems supplied by the embedder. The embedder must ensure that their implementations do not expose the host file system or other resources prohibited by the selected sandbox policy.</li>
   <li>Disallows <a href="https://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/Context.Builder.html#allowEnvironmentAccess-org.graalvm.polyglot.EnvironmentAccess-">environment access</a>.</li>
+  <li>Defaults to the UTC time zone instead of the host default unless you explicitly set <a href="https://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/Context.Builder.html#timeZone-java.time.ZoneId-"><code>Context.Builder.timeZone</code></a>.</li>
   <li>Restricts host access:
     <ul>
       <li>Disallows <a href="https://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/Context.Builder.html#allowHostClassLoading-boolean-">host class loading</a>.</li>

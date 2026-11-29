@@ -1244,6 +1244,11 @@ should not be handled. Note that even if a type does not exist on the classpath,
   <li><code>Class[] getDeclaredClasses() throws SecurityException</code></li>
 </ul>
 
+<p>Registering a type includes lookups of public members inherited through the interfaces of its superclasses.
+A conditional type registration enables these member lookups when its condition is reached.
+A separate registration can enable invocation or field access under a different condition.
+A static interface method requires a registration for its declaring interface or for the method itself.</p>
+
 <p>Furthermore, all reflective lookups via <code>java.lang.invoke.MethodHandles.Lookup</code> will also require metadata for the type to be present, or they will throw <code>MissingReflectionRegistrationError</code>.</p>
 
 <p>Note that for lambda-proxy classes, metadata can not be provided.
