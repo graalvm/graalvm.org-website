@@ -97,7 +97,7 @@ const sdkmanJavaVersions = {
   "17": "17.0.12",
   "21": "21.0.12",
   "25": "25.0.5.1",
-  "25.6": "25.5.5.0+3",
+  "25.6": "25.6.5.1",
 }
 
 const downloadArtifacts = {
@@ -130,10 +130,10 @@ docker pull container-registry.oracle.com/graalvm/jdk:${imageTag}`);
 }
 
 function updateSDKMANSnippet(majorJavaVersion) {
-  if (majorJavaVersion === "25.6") {
-    $("#dl-snippet-sdkman").text("sdk install java 25.6.5.1-graal # coming soon");
-    return;
-  }
+  // if (majorJavaVersion === "25.x") {
+  //   $("#dl-snippet-sdkman").text("sdk install java 25.x.x-graal # coming soon");
+  //   return;
+  // }
 
   const fullJavaVersion = fullJavaVersions[majorJavaVersion];
   const sdkmanVersion = sdkmanJavaVersions[majorJavaVersion] || fullJavaVersion;
