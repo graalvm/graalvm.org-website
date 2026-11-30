@@ -35,7 +35,7 @@ loadScripts(document, 'script');</script>
 <li><a href="../../../search.html">Search</a></li>
 <li><a href="../../../help-doc.html#class">Help</a></li>
 </ul>
-<div class="about-language"><b>GraalVM SDK Java API Reference<br>25.6.0-dev</b><br>4d2b6d5252042ebecdc6ad2ba74563f423efc89a</div>
+<div class="about-language"><b>GraalVM SDK Java API Reference<br>25.7.0-dev</b><br>8cf8255d4ce035d4665dd9528a6dc59aea70902b</div>
 </div>
 </div>
 <div class="sub-nav">
@@ -281,6 +281,8 @@ be enabled.</li>
 not be enabled.</li>
 <li>The <a href="Context.Builder.html#allowEnvironmentAccess(org.graalvm.polyglot.EnvironmentAccess)"><code>environment access</code></a>
 must be <a href="EnvironmentAccess.html#NONE"><code>EnvironmentAccess.NONE</code></a>.</li>
+<li>If the <a href="Context.Builder.html#timeZone(java.time.ZoneId)"><code>time zone</code></a> is not specified, UTC
+is used instead of the host default time zone.</li>
 <li>The <a href="Context.Builder.html#useSystemExit(boolean)"><code>host System.exit</code></a> must not be
 used.</li>
 <li>The <a href="Context.Builder.html#allowIO(org.graalvm.polyglot.io.IOAccess)"><code>access to the host file system</code></a> must be
