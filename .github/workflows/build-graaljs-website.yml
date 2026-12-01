@@ -21,7 +21,7 @@ jobs:
         with:
           repository: oracle/graaljs
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1.338.0
+        uses: ruby/setup-ruby@v1.344.0
         with:
           ruby-version: '3.2'
       - name: Install website dependencies
