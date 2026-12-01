@@ -160,11 +160,25 @@ jobs:
               exit 1
             fi
             rsync --archive --delete "$source/" "$destination/"
+
+            # Keep the legacy unversioned Javadoc URLs in sync with the latest release.
+            for component in sdk truffle; do
+              component_source="$source/$component"
+              component_destination="${{ github.workspace }}/gh-pages/$component/javadoc"
+              if [[ ! -d "$component_source" ]]; then
+                echo "Missing Javadocs for $component: $component_source" >&2
+                exit 1
+              fi
+              mkdir -p "$component_destination"
+              rsync --archive --delete "$component_source/" "$component_destination/"
+            done
           done
 
           cd "${{ github.workspace }}/gh-pages"
           git add --all -- \
-            25i/javadoc
+            25i/javadoc \
+            sdk/javadoc \
+            truffle/javadoc
 
           if git diff --cached --quiet; then
             echo 'No Javadoc changes to publish.'
