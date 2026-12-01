@@ -141,7 +141,7 @@ Find many more updates in the [Truffle changelog](https://github.com/oracle/graa
 ### Java on Truffle (Espresso)
 
 New features:
-* The [Truffle InteropLibrary `has/getMetaParents` API](https://www.graalvm.org/truffle/javadoc/com/oracle/truffle/api/interop/InteropLibrary.html#getMetaParents-java.lang.Object-) is now fully implemented.
+* The [Truffle InteropLibrary `has/getMetaParents` API](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/interop/InteropLibrary.html#getMetaParents-java.lang.Object-) is now fully implemented.
 * Enabled foreign `Instant`, `TimeZone`, `Time`, `Date`, `Duration` when calling `espresso` via interop.
 
 Improvements:

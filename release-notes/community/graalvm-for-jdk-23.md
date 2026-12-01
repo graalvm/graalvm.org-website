@@ -231,7 +231,7 @@ Find a complete list of updates in the [changelog](https://github.com/oracle/gra
 * Improved the debugging experience: 
     * `DebuggerSession.suspend(Thread thread)` now preserves ongoing stepping strategies.
     * Added `SuspendedEvent.isStep()`, `SuspendedEvent.isUnwind()`, and `SuspendedEvent.isBreakpointHit()` to enable debugger backends or languages to query reasons for the suspension.
-* Added the [MathUtils API](https://www.graalvm.org/truffle/javadoc/com/oracle/truffle/api/utilities/MathUtils.html) providing additional mathematical functions useful for language implementations such as `asinh`, `acosh`, and `atanh`.
+* Added the [MathUtils API](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/utilities/MathUtils.html) providing additional mathematical functions useful for language implementations such as `asinh`, `acosh`, and `atanh`.
 * Added the `UnadoptableNode` interface. This interface should be preferred to overriding `Node.isAdoptable()` if the result is statically known.
 
 Find a complete list of updates in the [Truffle changelog](https://github.com/oracle/graal/blob/master/truffle/CHANGELOG.md#version-2400).

@@ -423,11 +423,11 @@ Standalone distributions are [available on GitHub](https://github.com/graalvm/gr
 * Truffle language and tools implementations are isolated from the embedder using the Java module-based isolation.
 This means that they were migrated to Java modules to prevent accidental use of internal APIs.
 See the details of Truffle languages and instruments required modularization in [this document](https://github.com/oracle/graal/blob/master/truffle/docs/ModuleMigration.md).
-* Implemented the [Internal Resource API](https://www.graalvm.org/truffle/javadoc/com/oracle/truffle/api/InternalResource.html) for Truffle languages and instruments to be able to lazily unpack and consume resources from the application module path, necessary for execution.
+* Implemented the [Internal Resource API](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/InternalResource.html) for Truffle languages and instruments to be able to lazily unpack and consume resources from the application module path, necessary for execution.
 This API replaces the concept of "language homes".
 For a language or instrument that requires additional files to execute, it needs to follow these steps:
     * Bundle the necessary files into a standalone distribution (JAR).
-    * Implement the [`InternalResource` interface](https://www.graalvm.org/truffle/javadoc/com/oracle/truffle/api/InternalResource.html) for handling the resource file unpacking.
+    * Implement the [`InternalResource` interface](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/InternalResource.html) for handling the resource file unpacking.
     * Call the `Env#getInternalResource` method when a language or instrument needs the bundled resource files. This method ensures that the requested `InternalResource` is unpacked and provides a directory containing the unpacked files. Since unpacking internal resources can be an expensive operation, the implementation ensures that internal resources are cached.
 * Truffle languages or instruments are now loaded from the application module path, unlike before when they were provided using `-Dtruffle.class.path.append` on a GraalVM JDK.
 The Truffle class path is deprecated and should no longer be used.

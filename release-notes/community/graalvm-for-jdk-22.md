@@ -205,9 +205,9 @@ Implemented the [Promise.withResolvers proposal](https://github.com/tc39/proposa
 
 * Added support for transparently converting common JDK exception types that flow from a host to an embedded Espresso context.
 * Added support for transparently converting host primitive arrays to Espresso primitive arrays.
-* Added support for foreign `BigInteger` when calling Espresso via the [Interop protocol](https://www.graalvm.org/truffle/javadoc/com/oracle/truffle/api/interop/InteropLibrary.html). It included also the adoption of `fitsInBigInteger` and `asBigInteger` Truffle interop messages.
+* Added support for foreign `BigInteger` when calling Espresso via the [Interop protocol](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/interop/InteropLibrary.html). It included also the adoption of `fitsInBigInteger` and `asBigInteger` Truffle interop messages.
 * Added support for `removeArrayElement` interop messages for Espresso List objects.
-* Added bringing overload-selection to parity with what is supported for calling methods when using a constructor via [Interop](https://www.graalvm.org/truffle/javadoc/com/oracle/truffle/api/interop/InteropLibrary.html).
+* Added bringing overload-selection to parity with what is supported for calling methods when using a constructor via [Interop](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/interop/InteropLibrary.html).
 * Java on Truffle (Espresso) can now run on a JDK 22 host. Supported guest JDK versions are 8, 11, 17, and 21.
 
 ### Python

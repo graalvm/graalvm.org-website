@@ -152,7 +152,7 @@ boolean parameter `skip` (skip image building if true).
 
 This version of GraalVM includes a major revision of the [Truffle
 Interoperability
-APIs](https://www.graalvm.org/truffle/javadoc/com/oracle/truffle/api/interop/package-summary.html).
+APIs](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/interop/package-summary.html).
 Most existing APIs for Truffle Interoperability were deprecated. The
 compatibility layer may cause significant performance reduction for
 interoperability calls. Please see the [Interop Migration
@@ -295,7 +295,7 @@ More details can be found in the [project changelog on GitHub](https://github.co
 ##### New Features
 * Added [Context.Builder#allowExperimentalOptions](http://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/Context.Builder.html#allowExperimentalOptions-boolean-) to control whether experimental options can be passed to a Context.
 * Added [Engine.Builder#allowExperimentalOptions](http://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/Engine.Builder.html#allowExperimentalOptions-boolean-) to control whether experimental instrument and engine options can be passed.
-* The [`@Option`](http://www.graalvm.org/truffle/javadoc/com/oracle/truffle/api/Option.html) annotation can now specify the stability of an option.
+* The [`@Option`](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/Option.html) annotation can now specify the stability of an option.
 * Added engine bound `TruffleLogger` for instruments. The engine bound logger can be used by threads executing without any context.
 
 ##### Changes
@@ -388,11 +388,11 @@ To see a complete list of changes, please refer to the project [changelog](https
 
 ### API Changes for GraalVM Integrators (SDK + Truffle)
 
-* Added [Debugger.getSessionCount()](https://www.graalvm.org/truffle/javadoc/com/oracle/truffle/api/debug/Debugger.html#getSessionCount--) to return the number of active debugger sessions.
+* Added [Debugger.getSessionCount()](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/debug/Debugger.html#getSessionCount--) to return the number of active debugger sessions.
 * `TruffleLanguage` class now can register additional services. This change also deprecates the automatic registration of the language class as a service.
-* [`OptionCategory.DEBUG`](https://www.graalvm.org/truffle/javadoc/org/graalvm/options/OptionCategory.html) has been renamed to `OptionCategory.INTERNAL` for clarity.
+* [`OptionCategory.DEBUG`](https://www.graalvm.org/25i/javadoc/truffle/org/graalvm/options/OptionCategory.html) has been renamed to `OptionCategory.INTERNAL` for clarity.
 * Added `static` member to class objects that provides access to the class's static members.
-* [`OptionStability`](https://www.graalvm.org/truffle/javadoc/org/graalvm/options/OptionStability.html)
+* [`OptionStability`](https://www.graalvm.org/25i/javadoc/truffle/org/graalvm/options/OptionStability.html)
 has been added for specifying the stability of an option.
 
 All GraalVM SDK and Truffle changes between GraalVM versions are summarized in the project changelogs:
@@ -933,7 +933,7 @@ The project [changelog](https://github.com/oracle/graal/blob/master/sulong/CHANG
 ### API Changes for GraalVM Integrators (SDK + Truffle)
 
 * Added new [execution listener API](http://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/management/ExecutionListener.html) that allows for simple, efficient and fine-grained introspection of executed code.
-* Changed the default language context policy from `SHARED` to `EXCLUSIVE`, i.e. by default there is one exclusive language instance per polyglot or inner context. This can be configured by the language using the [context policy](http://www.graalvm.org/truffle/javadoc/com/oracle/truffle/api/TruffleLanguage.ContextPolicy.html).
+* Changed the default language context policy from `SHARED` to `EXCLUSIVE`, i.e. by default there is one exclusive language instance per polyglot or inner context. This can be configured by the language using the [context policy](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/TruffleLanguage.ContextPolicy.html).
 
 To see the full list of changes to the APIs please refer to the project changelogs:
 

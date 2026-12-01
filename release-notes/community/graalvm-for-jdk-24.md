@@ -92,7 +92,7 @@ It is a full distribution and supersedes the previous release of GraalVM Communi
   * Made the option `js.text-encoding` stable and allowed in `SandboxPolicy.CONSTRAINED`.
   * Fixed `ClassCastException` in super property access.
 * GraalWasm
-  * Fixed a compilation bailout in `WasmFunctionInstance` [InteropLibrary](https://www.graalvm.org/truffle/javadoc/com/oracle/truffle/api/interop/InteropLibrary.html).
+  * Fixed a compilation bailout in `WasmFunctionInstance` [InteropLibrary](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/interop/InteropLibrary.html).
   * Avoid rereading code entries of already instantiated Wasm modules.
   * Set the `CONSTRAINED` sandbox policy for the `js.webassembly` option.
 * GraalPy
@@ -269,7 +269,7 @@ Find a complete list of updates in the [project changelog](https://github.com/or
 * Improvements to [Espresso Continuation API](https://github.com/oracle/graal/blob/master/espresso/docs/continuations.md): continuation suspension now clears slots based on liveness analysis. This ensures the set of captured variables is predictable and deterministic.
 * Added support for automatically using generic type parameters for incoming host objects, to allow more seamless communication between host and Espresso contexts.
 * Custom type converters now always take precedence over built-in converters when passing objects from the host to the embedded Espresso context.
-* Espresso's [hash interop](https://www.graalvm.org/truffle/javadoc/com/oracle/truffle/api/interop/InteropLibrary.html#hasHashEntries(java.lang.Object)) implementation now throws an unsupported operation exception when attempting to modify an unmodifiable guest map.
+* Espresso's [hash interop](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/interop/InteropLibrary.html#hasHashEntries(java.lang.Object)) implementation now throws an unsupported operation exception when attempting to modify an unmodifiable guest map.
 * `Polyglot.cast()` now applies custom type converters and interface type mappings, same as `Polyglot.castWithGenerics()`.
 * The `<ProcessReferences>` builtin no longer hangs when multi-threading is disabled.
 
@@ -287,7 +287,7 @@ Find a complete list of updates and bug fixes in the [TruffleRuby changelog](htt
 
 ### Truffle Language Implementation Framework
 
-* Added the experimental [Bytecode DSL](https://www.graalvm.org/truffle/javadoc/com/oracle/truffle/api/bytecode/package-summary.html), a new framework for implementing bytecode interpreters. The Bytecode DSL automatically generates a complete bytecode interpreter from a set of user-specified operations. The generated interpreter defines all the necessary components of a bytecode interpreter, including an instruction set, a bytecode generator, and an optimizing interpreter. Bytecode DSL interpreters are designed to improve footprint and interpreter speed over AST interpreters without compromising peak performance. Bytecode DSL interpreters support a variety of features, including tiered interpretation, bytecode quickening, and boxing elimination, continuations, and serialization. They also integrate with existing Truffle tooling for instrumentation and debugging. See the [Introduction to Bytecode DSL](https://github.com/oracle/graal/blob/master/truffle/docs/bytecode_dsl/BytecodeDSL.md) to get started, or check the [user guide](https://github.com/oracle/graal/blob/master/truffle/docs/bytecode_dsl/UserGuide.md) for more information. The Bytecode DSL is experimental in this release.
+* Added the experimental [Bytecode DSL](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/bytecode/package-summary.html), a new framework for implementing bytecode interpreters. The Bytecode DSL automatically generates a complete bytecode interpreter from a set of user-specified operations. The generated interpreter defines all the necessary components of a bytecode interpreter, including an instruction set, a bytecode generator, and an optimizing interpreter. Bytecode DSL interpreters are designed to improve footprint and interpreter speed over AST interpreters without compromising peak performance. Bytecode DSL interpreters support a variety of features, including tiered interpretation, bytecode quickening, and boxing elimination, continuations, and serialization. They also integrate with existing Truffle tooling for instrumentation and debugging. See the [Introduction to Bytecode DSL](https://github.com/oracle/graal/blob/master/truffle/docs/bytecode_dsl/BytecodeDSL.md) to get started, or check the [user guide](https://github.com/oracle/graal/blob/master/truffle/docs/bytecode_dsl/UserGuide.md) for more information. The Bytecode DSL is experimental in this release.
 * Java Native access for [JEP 472: Prepare to Restrict the Use of JNI](https://openjdk.org/jeps/472) is now automatically provided for all languages and tools by Truffle.
 * Added the `TruffleLanguage.Env.getHostLanguage()` method returning the host language info. This allows languages to lookup the top scope of the host language using `Env.getScopeInternal(LanguageInfo)`.
 * Added the `@Bind.DefaultExpression` annotation. Default expressions allow you to omit an explicit expression when declaring a `@Bind` parameter (the default expression for the parameter's type is used).
