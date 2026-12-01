@@ -169,7 +169,7 @@ for further details.
 
 The numerous changes were introduced to the GraalVM SDK Polyglot API as well:
 
-* Renamed **Graal SDK** to [**GraalVM SDK**](https://www.graalvm.org/sdk/javadoc/).
+* Renamed **Graal SDK** to [**GraalVM SDK**](https://www.graalvm.org/25i/javadoc/sdk/).
 * Experimental options now require `--experimental-options` on the command line to
 be passed to the GraalVM language launchers, or
 `Context.Builder#allowExperimentalOptions` and
@@ -177,7 +177,7 @@ be passed to the GraalVM language launchers, or
 For example, to diagnose the memory allocations of a JavaScript application with `--memtracer` profiling tool,
 you should prepend `--experimental-options` option:
 `js --experimental-options --memtracer program.js`.
-* Added a possibility to set [an encoding in Source builder](https://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/Source.Builder.html#encoding-java.nio.charset.Charset-).
+* Added a possibility to set [an encoding in Source builder](https://www.graalvm.org/25i/javadoc/sdk/org/graalvm/polyglot/Source.Builder.html#encoding-java.nio.charset.Charset-).
 * Added a new API for target type mappings using the new HostAccess API.
 
 We summarized all Truffle and SDK changes between GraalVM versions in separate changelogs:
@@ -293,8 +293,8 @@ More details can be found in the [project changelog on GitHub](https://github.co
 ### API Changes for GraalVM Integrators (SDK + Truffle)
 
 ##### New Features
-* Added [Context.Builder#allowExperimentalOptions](http://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/Context.Builder.html#allowExperimentalOptions-boolean-) to control whether experimental options can be passed to a Context.
-* Added [Engine.Builder#allowExperimentalOptions](http://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/Engine.Builder.html#allowExperimentalOptions-boolean-) to control whether experimental instrument and engine options can be passed.
+* Added [Context.Builder#allowExperimentalOptions](https://www.graalvm.org/25i/javadoc/sdk/org/graalvm/polyglot/Context.Builder.html#allowExperimentalOptions-boolean-) to control whether experimental options can be passed to a Context.
+* Added [Engine.Builder#allowExperimentalOptions](https://www.graalvm.org/25i/javadoc/sdk/org/graalvm/polyglot/Engine.Builder.html#allowExperimentalOptions-boolean-) to control whether experimental instrument and engine options can be passed.
 * The [`@Option`](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/Option.html) annotation can now specify the stability of an option.
 * Added engine bound `TruffleLogger` for instruments. The engine bound logger can be used by threads executing without any context.
 
@@ -634,7 +634,7 @@ The project [changelog](https://github.com/oracle/graal/blob/master/sulong/CHANG
 
 ### API Changes for GraalVM Integrators (SDK + Truffle)
 * Added `SourceElement.ROOT` and `StepConfig.suspendAnchors()` to tune debugger stepping.
-* Added [Context.Builder.logHandler](http://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/Context.Builder.html#logHandler-java.io.OutputStream-) and [Engine.Builder.logHandler](http://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/Engine.Builder.html#logHandler-java.io.OutputStream-) methods to install a logging handler writing into a given `OutputStream`.
+* Added [Context.Builder.logHandler](https://www.graalvm.org/25i/javadoc/sdk/org/graalvm/polyglot/Context.Builder.html#logHandler-java.io.OutputStream-) and [Engine.Builder.logHandler](https://www.graalvm.org/25i/javadoc/sdk/org/graalvm/polyglot/Engine.Builder.html#logHandler-java.io.OutputStream-) methods to install a logging handler writing into a given `OutputStream`.
 * Primitives, host and `Proxy` values can now be shared between multiple context and engine instances. They no longer throw an `IllegalArgumentException` when shared.
 
 The major GraalVM SDK and Truffle changes between GraalVM versions are summarized in the project changelogs:
@@ -932,7 +932,7 @@ The project [changelog](https://github.com/oracle/graal/blob/master/sulong/CHANG
 
 ### API Changes for GraalVM Integrators (SDK + Truffle)
 
-* Added new [execution listener API](http://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/management/ExecutionListener.html) that allows for simple, efficient and fine-grained introspection of executed code.
+* Added new [execution listener API](https://www.graalvm.org/25i/javadoc/sdk/org/graalvm/polyglot/management/ExecutionListener.html) that allows for simple, efficient and fine-grained introspection of executed code.
 * Changed the default language context policy from `SHARED` to `EXCLUSIVE`, i.e. by default there is one exclusive language instance per polyglot or inner context. This can be configured by the language using the [context policy](https://www.graalvm.org/25i/javadoc/truffle/com/oracle/truffle/api/TruffleLanguage.ContextPolicy.html).
 
 To see the full list of changes to the APIs please refer to the project changelogs:
@@ -1029,7 +1029,7 @@ More details are available in [the project changelog](https://github.com/graalvm
 
 ### API Changes for GraalVM Integrators (SDK + Truffle)
 
-* Added support for [logging](http://www.graalvm.org/sdk/javadoc/org/graalvm/polyglot/Context.Builder.html#logHandler-java.util.logging.Handler-) in Truffle languages and instruments.
+* Added support for [logging](https://www.graalvm.org/25i/javadoc/sdk/org/graalvm/polyglot/Context.Builder.html#logHandler-java.util.logging.Handler-) in Truffle languages and instruments.
 * Removed deprecated ResultVerifier.getDefaultResultVerifier API.
 
 To see the list of changes to the APIs please refer to the project changelogs:
