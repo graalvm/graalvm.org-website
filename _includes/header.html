@@ -47,41 +47,41 @@
         <li class="menu__item">
           <a href='{{ "/community/" | relative_url }}' class="menu__link">Community</a>
         </li>
-        <li class="menu__item">
+        <li class="menu__item menu__item--graal-tech">
           <div class="stack-container">
-            <a href="#" class="menu__link stack__header">Graal Projects</a>
-            <div class="stack-menu">
+            <a href="https://graal.cloud/" class="menu__link stack__header" target="_blank" rel="noopener noreferrer">
+              Graal Technologies
+            </a>
+            <div class="stack-menu" role="group" aria-label="Graal Technologies">
               <div class="stack-row">
                 <div class="stack-column">
+                  <p class="stack__menu-title">Platforms &amp; frameworks</p>
                   <div class="stack__item">
-                    <img src="/resources/img/header-navigation/graalstack.svg">
-                    <a href="https://graal.cloud/" class="item-line">Graal Stack</a>
+                    <span class="stack__badge" aria-hidden="true">GB</span>
+                    <a href="https://graalbase.ai/" class="item-line" target="_blank" rel="noopener noreferrer">Graalbase</a>
                   </div>
                   <div class="stack__item">
-                    <img src="/resources/img/header-navigation/gdk.svg">
-                    <a href="https://graal.cloud/gdk/" class="item-line">Graal Dev Kit for Micronaut</a>
+                    <span class="stack__badge" aria-hidden="true">MLE</span>
+                    <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/mlejs/introduction-to-mle.html" class="item-line" target="_blank" rel="noopener noreferrer">Multilingual Engine</a>
                   </div>
                   <div class="stack__item">
-                    <img src="/resources/img/header-navigation/graalos.svg">
-                    <a href="https://graal.cloud/graalos/" class="item-line">GraalOS</a>
+                    <span class="stack__badge" aria-hidden="true">Py</span>
+                    <a href="https://pyronaut.io/" class="item-line" target="_blank" rel="noopener noreferrer">Pyronaut</a>
                   </div>
                 </div>
                 <div class="stack-column">
+                  <p class="stack__menu-title">Language runtimes</p>
                   <div class="stack__item">
-                    <img src="/resources/img/header-navigation/js-navi.svg">
-                    <a href="/javascript/" class="item-line">GraalJS</a>
+                    <img src="/resources/img/header-navigation/js-navi.svg" alt="">
+                    <a href='{{ "/javascript/" | relative_url }}' class="item-line" target="_blank" rel="noopener noreferrer">GraalJS</a>
                   </div>
                   <div class="stack__item">
-                    <img src="/resources/img/header-navigation/python-navi.svg">
-                    <a href="https://graalpy.org/" class="item-line" target="_blank">GraalPy</a>
+                    <img src="/resources/img/header-navigation/python-navi.svg" alt="">
+                    <a href="https://graalpy.org/" class="item-line" target="_blank" rel="noopener noreferrer">GraalPy</a>
                   </div>
                   <div class="stack__item">
-                    <img src="/resources/img/header-navigation/wasm-navi.svg">
-                    <a href="/webassembly/" class="item-line">GraalWasm</a>
-                  </div>
-                  <div class="stack__item">
-                    <img src="/resources/img/header-navigation/java-navi.svg">
-                    <a href='{{ "/" | append: site.version | append: "/reference-manual/java-on-truffle/" | relative_url }}' class="item-line">Espresso</a>
+                    <img src="/resources/img/header-navigation/wasm-navi.svg" alt="">
+                    <a href='{{ "/webassembly/" | relative_url }}' class="item-line" target="_blank" rel="noopener noreferrer">GraalWasm</a>
                   </div>
                 </div>
               </div>
