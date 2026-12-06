@@ -48,45 +48,9 @@
           <a href='{{ "/community/" | relative_url }}' class="menu__link">Community</a>
         </li>
         <li class="menu__item">
-          <div class="stack-container">
-            <a href="#" class="menu__link stack__header">Graal Projects</a>
-            <div class="stack-menu">
-              <div class="stack-row">
-                <div class="stack-column">
-                  <div class="stack__item">
-                    <img src="/resources/img/header-navigation/graalstack.svg">
-                    <a href="https://graal.cloud/" class="item-line">Graal Stack</a>
-                  </div>
-                  <div class="stack__item">
-                    <img src="/resources/img/header-navigation/gdk.svg">
-                    <a href="https://graal.cloud/gdk/" class="item-line">Graal Dev Kit for Micronaut</a>
-                  </div>
-                  <div class="stack__item">
-                    <img src="/resources/img/header-navigation/graalos.svg">
-                    <a href="https://graal.cloud/graalos/" class="item-line">GraalOS</a>
-                  </div>
-                </div>
-                <div class="stack-column">
-                  <div class="stack__item">
-                    <img src="/resources/img/header-navigation/js-navi.svg">
-                    <a href="/javascript/" class="item-line">GraalJS</a>
-                  </div>
-                  <div class="stack__item">
-                    <img src="/resources/img/header-navigation/python-navi.svg">
-                    <a href="https://graalpy.org/" class="item-line" target="_blank">GraalPy</a>
-                  </div>
-                  <div class="stack__item">
-                    <img src="/resources/img/header-navigation/wasm-navi.svg">
-                    <a href="/webassembly/" class="item-line">GraalWasm</a>
-                  </div>
-                  <div class="stack__item">
-                    <img src="/resources/img/header-navigation/java-navi.svg">
-                    <a href='{{ "/" | append: site.version | append: "/reference-manual/java-on-truffle/" | relative_url }}' class="item-line">Espresso</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <a href="https://graal.cloud/" class="menu__link" target="_blank" rel="noopener noreferrer">
+            Graal Technologies
+          </a>
         </li>
         <div class="menu__item icons githubstar" tabindex="0">
           <span class="github-widget">

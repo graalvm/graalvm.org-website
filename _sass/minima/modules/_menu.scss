@@ -135,6 +135,17 @@
     &--iconed {
       & + .menu__link--iconed { margin-left: 30px; }
     }
+
+    &--with-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+
+      img {
+        width: 52px;
+        height: auto;
+      }
+    }
   }
 
   &__item {
