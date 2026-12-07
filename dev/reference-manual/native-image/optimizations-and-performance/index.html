@@ -646,7 +646,8 @@ The <strong>Graal Neural Network (GraalNN)</strong> static profiler uses a model
       </h3>
 
 <p>Native Image provides a <code>-march</code> option that works similarly to the ones in <code>gcc</code> and <code>clang</code>: it enables users to control the set of instructions that the Graal compiler can use when compiling code to native.
-By default, Native Image uses <a href="https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels" target="_blank"><code>x86-64-v3</code> on x64</a> and <a href="https://en.wikipedia.org/wiki/ARM_architecture_family#Cores" target="_blank"><code>armv8-a</code> on AArch64</a>.
+By default, Native Image targets <code>haswell</code> on x64, <code>armv8.1-a+aes</code> on Linux AArch64, and <code>apple-m1</code> on macOS AArch64.
+If the build machine lacks any of the default target’s required CPU features, Native Image falls back to <code>-march=compatibility</code>.
 Use <code>-march=list</code> to list all available machine types.
 If the generated binary is built on the same or similar machine type that it is also deployed on, use <code>-march=native</code>.
 This option instructs the compiler to use all instructions that it finds available on the machine the binary is generated on.

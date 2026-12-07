@@ -832,6 +832,31 @@ Specifically, old object tracking is possible, but the path to the GC root infor
 To enable this functionality, <code>jcmd</code> support must be configured at build time.
 The following JFR commands are available with <code>jcmd</code>: <code>JFR.start</code>, <code>JFR.stop</code>, <code>JFR.check</code>, and <code>JFR.dump</code>.</p>
     
+      <h3 id="emergency-dumps">
+        
+        
+          Emergency Dumps <a href="#emergency-dumps" class="anchor_heading"><svg class='anchor-icon' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M10 13a5 5 0 0 0 7.07 0l3.54-3.54a5 5 0 0 0-7.07-7.07L10 5'/><path d='M14 11a5 5 0 0 0-7.07 0L3.39 14.54a5 5 0 1 0 7.07 7.07L14 19'/></svg></a>
+        
+        
+      </h3>
+
+<p>JFR emergency dumping can save recorded data to a <code>.jfr</code> file when a fatal Java heap allocation failure terminates the application.</p>
+
+<p>Add <code>--enable-monitoring=jfr</code> to the <code>native-image</code> command that builds your application.
+When you launch the generated executable, pass <code>-XX:+ReportFatalErrorOnOutOfMemoryError</code> so Native Image treats an <code>OutOfMemoryError</code> from a Java heap allocation as fatal.
+Start a JFR recording because Native Image attempts the dump only if a recording is still running when the allocation fails.</p>
+
+<p>In this example, <code>-XX:StartFlightRecording</code> starts the recording when you launch <code>javaapplication</code>.</p>
+
+<pre><code class="language-shell">native-image --enable-monitoring=jfr -cp . JavaApplication -o javaapplication
+./javaapplication \
+  -XX:+ReportFatalErrorOnOutOfMemoryError \
+  -XX:StartFlightRecording=name=MyRecording
+</code></pre>
+
+<p>By default, Native Image saves the emergency dump as <code>svm_oom_pid_&lt;PID&gt;.jfr</code> in the working directory.
+To save it to a different directory, pass <code>-XX:FlightRecorderOptions=dumppath=&lt;directory&gt;</code> when you launch the executable.</p>
+    
       <h3 id="built-in-events">
         
         
