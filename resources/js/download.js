@@ -101,6 +101,10 @@ const sdkmanJavaVersions = {
 }
 
 const downloadArtifacts = {
+  "25": {
+    baseUrl: "https://gds.oracle.com/download/graal/25",
+    archiveVersion: "25.0.5.1",
+  },
   "25.6": {
     baseUrl: "https://gds.oracle.com/download/graal/25i6",
     latestVersion: "25i6-25",
@@ -146,14 +150,18 @@ function updateScriptFriendlyURLsSnippet(majorJavaVersion, platform, fileExtensi
   const baseUrl = artifact ? artifact.baseUrl : `https://download.oracle.com/graalvm/${majorJavaVersion}`;
   const latestVersion = artifact ? artifact.latestVersion : majorJavaVersion;
   const archiveVersion = artifact ? artifact.archiveVersion : majorJavaVersion;
+  const latestUrl = artifact && !artifact.latestVersion
+    ? `${baseUrl}/archive/graalvm-jdk-${archiveVersion}_${platform}_bin.${fileExtension}`
+    : `${baseUrl}/latest/graalvm-jdk-${latestVersion}_${platform}_bin.${fileExtension}`;
+  const archiveUrl = `${baseUrl}/archive/graalvm-jdk-${archiveVersion}_${platform}_bin.${fileExtension}`;
   $("#dl-snippet-script-friendly-urls").text(`# Download with wget
-wget ${baseUrl}/latest/graalvm-jdk-${latestVersion}_${platform}_bin.${fileExtension}
+wget ${latestUrl}
 
 # Download with curl
-curl -LO ${baseUrl}/latest/graalvm-jdk-${latestVersion}_${platform}_bin.${fileExtension}
+curl -LO ${latestUrl}
 
 # Download from archive
-curl -LO ${baseUrl}/archive/graalvm-jdk-${archiveVersion}_${platform}_bin.${fileExtension}`);
+curl -LO ${archiveUrl}`);
 }
 
 
@@ -182,7 +190,9 @@ function updateDownloadButton(majorJavaVersion) {
     const artifact = downloadArtifacts[majorJavaVersion];
     const baseUrl = artifact ? artifact.baseUrl : `https://download.oracle.com/graalvm/${majorJavaVersion}`;
     const latestVersion = artifact ? artifact.latestVersion : majorJavaVersion;
-    currentDownloadLink = `${baseUrl}/latest/graalvm-jdk-${latestVersion}_${currentPlatform}_bin.${fileExtension}`;
+    currentDownloadLink = artifact && !artifact.latestVersion
+      ? `${baseUrl}/archive/graalvm-jdk-${artifact.archiveVersion}_${currentPlatform}_bin.${fileExtension}`
+      : `${baseUrl}/latest/graalvm-jdk-${latestVersion}_${currentPlatform}_bin.${fileExtension}`;
 
     $("#download-main-btn")
       .attr("href", currentDownloadLink)
